@@ -1,21 +1,69 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Uday Arts — Artisanal Architecture & Sculpture</title>
-    <meta name="description" content="National Award-winning master atelier with 500+ projects across India. Artisanal 3D crafting, intricate engraving, and architectural sculptures for villas, hotels, colleges, schools, hospitals, commercial towers, and temples." />
-    <meta property="og:title" content="Uday Arts — Artisanal Architecture & Sculpture" />
-    <meta property="og:description" content="National Award-winning master atelier with 500+ projects across India. Artisanal 3D crafting, intricate engraving, and architectural sculptures for villas, hotels, colleges, schools, hospitals, commercial towers, and temples." />
-    <meta property="og:type" content="website" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
-  </head>
-  <body class="bg-[#F7F4EE] text-[#24231F] font-sans antialiased selection:bg-[#96764B]/20 selection:text-[#24231F]">
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
-  </body>
-</html>
-
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Uday Arts — Artisanal Architecture & Sculpture</title>
+<meta name="description" content="National Award-winning master atelier with 500+ projects across India. Artisanal 3D crafting, intricate engraving, and architectural sculptures for villas, hotels, colleges, schools, hospitals, commercial towers, and temples.">
+<meta property="og:title" content="Uday Arts — Artisanal Architecture & Sculpture">
+<meta property="og:description" content="National Award-winning master atelier with 500+ projects across India. Artisanal 3D crafting, intricate engraving, and architectural sculptures.">
+<meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#f7f4ee;--gold:#c8a66a;--ink:#191713;--muted:#d8d0c2}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-snap-type:y proximity}
+body{margin:0;background:var(--ink);color:var(--cream);font-family:"Plus Jakarta Sans",sans-serif}
+header{position:fixed;z-index:20;top:0;left:0;width:100%;padding:22px 5vw;display:flex;align-items:center;justify-content:space-between;background:linear-gradient(180deg,rgba(0,0,0,.7),transparent);transition:.3s}
+.brand{font:600 27px "Cormorant Garamond",serif;letter-spacing:.12em;color:var(--cream);text-decoration:none}
+.menu-toggle{border:1px solid rgba(255,255,255,.6);background:rgba(12,12,10,.35);color:white;padding:13px 19px;font-size:11px;letter-spacing:.18em;text-transform:uppercase;cursor:pointer}
+.menu-panel{position:fixed;z-index:30;inset:0;background:rgba(18,17,14,.97);display:flex;align-items:center;justify-content:center;visibility:hidden;opacity:0;transition:.3s}
+.menu-panel.open{visibility:visible;opacity:1}.menu-close{position:absolute;right:5vw;top:25px}
+.menu-links{display:grid;grid-template-columns:repeat(2,minmax(220px,1fr));gap:10px 70px;width:min(760px,85vw)}
+.menu-links a{font:500 clamp(25px,4vw,42px) "Cormorant Garamond",serif;color:var(--cream);text-decoration:none;border-bottom:1px solid #ffffff28;padding:12px 0;transition:.2s}
+.menu-links a:hover{color:var(--gold);padding-left:10px}
+section{min-height:100svh;position:relative;display:flex;align-items:center;justify-content:center;text-align:center;padding:130px 8vw 90px;overflow:hidden;scroll-snap-align:start;background-size:cover;background-position:center}
+section:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(12,11,9,.72),rgba(12,11,9,.38),rgba(12,11,9,.72));z-index:0}
+section:after{content:"";position:absolute;inset:0;border:1px solid #d0b27a35;margin:18px;pointer-events:none}
+.content{position:relative;z-index:1;max-width:900px}
+.eyebrow{font-size:10px;letter-spacing:.32em;text-transform:uppercase;color:var(--gold);margin:0 0 22px}
+h1,h2{font:500 clamp(48px,8vw,100px)/.98 "Cormorant Garamond",serif;letter-spacing:-.025em;margin:0 auto 24px}
+h2{font-size:clamp(44px,7vw,82px)}
+.tagline{font:400 clamp(17px,2vw,22px)/1.6 "Cormorant Garamond",serif;color:#eee8dd;max-width:680px;margin:0 auto 34px}
+.explore{display:inline-flex;align-items:center;gap:22px;border:1px solid var(--gold);padding:17px 24px;color:#fff;text-decoration:none;font-size:10px;letter-spacing:.2em;text-transform:uppercase;transition:.25s;background:#17140f55}
+.explore:after{content:"↗";font-size:17px;color:var(--gold)}.explore:hover{background:var(--gold);color:#17140f}.explore:hover:after{color:#17140f}
+.detail{display:none;margin:30px auto 0;padding:22px 28px;max-width:720px;background:rgba(14,13,11,.82);border:1px solid #c8a66a66;color:#eee8dd;font:16px/1.7 "Cormorant Garamond",serif}
+.detail.show{display:block;animation:rise .35s ease}@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+#home{background-image:url('assets/image-01.jpg')}#about{background-image:url('assets/image-04.jpg')}
+#crafts{background-image:url('assets/image-05.jpg')}#projects{background-image:url('assets/image-09.jpg')}
+#documentaries{background-image:url('assets/image-15.jpg')}#awards{background-image:url('assets/image-16.jpg')}
+#sculpture{background-image:url('assets/image-17.jpg')}#contact{background-image:url('assets/image-10.jpg')}
+#home:before{background:linear-gradient(90deg,rgba(10,9,7,.65),rgba(10,9,7,.22),rgba(10,9,7,.62))}
+.stats{display:flex;justify-content:center;gap:40px;flex-wrap:wrap;margin:28px 0 34px}
+.stats strong{display:block;font:500 34px "Cormorant Garamond",serif;color:var(--gold)}.stats span{font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:#eee}
+footer{padding:28px;text-align:center;background:#12110f;color:#a9a092;font-size:10px;letter-spacing:.15em}
+@media(max-width:600px){header{padding:17px 20px}.brand{font-size:23px}.menu-links{grid-template-columns:1fr;gap:0}.menu-links a{font-size:29px;padding:10px 0}section{padding:110px 24px 70px;min-height:92svh}section:after{inset:0;margin:9px}.eyebrow{font-size:9px}h1{font-size:54px}.tagline{font-size:18px}.explore{padding:15px 18px}.stats{gap:20px}.stats strong{font-size:28px}}
+</style>
+</head>
+<body>
+<header><a class="brand" href="#home">UDAY ARTS</a><button class="menu-toggle" id="openMenu" aria-expanded="false">☰ &nbsp; Explore Menu</button></header>
+<div class="menu-panel" id="menu" aria-hidden="true"><button class="menu-toggle menu-close" id="closeMenu">✕ &nbsp; Close</button>
+<nav class="menu-links" aria-label="Main navigation">
+<a href="#home">Home</a><a href="#about">Our Story</a><a href="#crafts">Our Crafts</a><a href="#projects">Projects</a><a href="#documentaries">Documentaries</a><a href="#awards">Awards & Recognition</a><a href="#sculpture">Sculpture & Architecture</a><a href="#contact">Contact</a>
+</nav></div>
+<main>
+<section id="home"><div class="content"><p class="eyebrow">Artisanal Architecture & Sculpture</p><h1>Crafting Legacy<br>in Stone</h1><p class="tagline">Where timeless craftsmanship meets architectural imagination.</p><div class="stats"><div><strong>500+</strong><span>Projects Across India</span></div><div><strong>National</strong><span>Award-winning Atelier</span></div></div><a class="explore" href="#about">Explore Our Story</a></div></section>
+<section id="about"><div class="content"><p class="eyebrow">The Atelier</p><h2>Built on Artistry.<br>Rooted in Heritage.</h2><p class="tagline">A National Award-winning master atelier bringing sculptural detail and artisanal excellence to spaces across India.</p><a class="explore" href="#crafts">Explore Our Story</a><div class="detail">Uday Arts is a master atelier with 500+ projects across India, creating artisanal architectural and sculptural work for distinguished spaces.</div></div></section>
+<section id="crafts"><div class="content"><p class="eyebrow">Our Expertise</p><h2>Craftsmanship<br>Without Compromise</h2><p class="tagline">Artisanal 3D crafting. Intricate engraving. Architectural sculptures.</p><a class="explore" href="#projects">Explore Our Crafts</a><div class="detail">Our stated craft specialities are artisanal 3D crafting, intricate engraving, and architectural sculptures.</div></div></section>
+<section id="projects"><div class="content"><p class="eyebrow">A Legacy in Every Detail</p><h2>Made for Remarkable<br>Spaces</h2><p class="tagline">500+ projects across India, spanning a wide range of architectural environments.</p><a class="explore" href="#documentaries">Explore Our Projects</a><div class="detail">Our work serves villas, hotels, colleges, schools, hospitals, commercial towers, and temples.</div></div></section>
+<section id="documentaries"><div class="content"><p class="eyebrow">Behind the Making</p><h2>Stories in<br>Every Stone</h2><p class="tagline">Discover the process, precision, and artistry behind architectural sculpture.</p><a class="explore" href="#awards">Explore Documentaries</a><div class="detail">Explore the atelier's work through its project and craft process documentation.</div></div></section>
+<section id="awards"><div class="content"><p class="eyebrow">Recognition & Trust</p><h2>Excellence<br>Recognised</h2><p class="tagline">National Award-winning craftsmanship, shaped by dedication to detail.</p><a class="explore" href="#sculpture">Explore Recognition</a><div class="detail">Uday Arts is presented as a National Award-winning master atelier.</div></div></section>
+<section id="sculpture"><div class="content"><p class="eyebrow">Sculpture & Architecture</p><h2>Art That Shapes<br>Architecture</h2><p class="tagline">Intricate architectural sculptures created for villas, hotels, institutions, hospitals, commercial towers, and temples.</p><a class="explore" href="#contact">Explore Our Sculptures</a><div class="detail">Specialities: artisanal 3D crafting, intricate engraving, and architectural sculptures.</div></div></section>
+<section id="contact"><div class="content"><p class="eyebrow">Begin a Conversation</p><h2>Let’s Create<br>Something Timeless</h2><p class="tagline">For architectural sculpture and artisanal craftsmanship enquiries.</p><a class="explore" href="#contact">Start an Enquiry</a><div class="detail">Contact details were not included in the supplied Uday Arts HTML. Add the verified phone number, email, and address here.</div></div></section>
+</main><footer>UDAY ARTS · ARTISANAL ARCHITECTURE & SCULPTURE</footer>
+<script>
+const menu=document.getElementById('menu'),openBtn=document.getElementById('openMenu'),closeBtn=document.getElementById('closeMenu');
+function setMenu(open){menu.classList.toggle('open',open);menu.setAttribute('aria-hidden',String(!open));openBtn.setAttribute('aria-expanded',String(open));document.body.style.overflow=open?'hidden':''}
+openBtn.addEventListener('click',()=>setMenu(true));closeBtn.addEventListener('click',()=>setMenu(false));
+document.querySelectorAll('.menu-links a').forEach(a=>a.addEventListener('click',()=>setMenu(false)));
+document.querySelectorAll('.explore').forEach(a=>a.addEventListener('click',e=>{const detail=a.nextElementSibling;if(detail&&detail.classList.contains('detail')){e.preventDefault();detail.classList.toggle('show');a.textContent=detail.classList.contains('show')?'Close Details':'Explore More';}}));
+</script></body></html>
