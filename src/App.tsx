@@ -1,129 +1,24 @@
-/**
- * @license
- * SPDX-License-Identifier: Apache-2.0
- */
-
-import React, { useState } from 'react';
-import { Header } from './components/Header.tsx';
-import { Hero } from './components/Hero.tsx';
-import { SectionIntro } from './components/SectionIntro.tsx';
-import { CraftCategories } from './components/CraftCategories.tsx';
-import { SectorTypologies } from './components/SectorTypologies.tsx';
-import { FeaturedGallery } from './components/FeaturedGallery.tsx';
-import { ProcessTimeline } from './components/ProcessTimeline.tsx';
-import { SignatureProjects } from './components/SignatureProjects.tsx';
-import { AtelierStory } from './components/AtelierStory.tsx';
-import { EnquirySection } from './components/EnquirySection.tsx';
-import { Footer } from './components/Footer.tsx';
-import { FloatingActions } from './components/FloatingActions.tsx';
-import type { GalleryItem } from './types/index.ts';
-
-export default function App() {
-  const [enquiryCategory, setEnquiryCategory] = useState<string>('sacred-idols');
-  const [enquiryNote, setEnquiryNote] = useState<string>('');
-
-  const scrollToContact = () => {
-    const el = document.getElementById('contact');
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth' });
-    }
-  };
-
-  const handleExploreCraft = () => {
-    const el = document.getElementById('craft');
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth' });
-    }
-  };
-
-  const handleSelectCategoryForEnquiry = (categorySlug: string) => {
-    setEnquiryCategory(categorySlug);
-    setEnquiryNote(`Commission Category: ${categorySlug.replace('-', ' ').toUpperCase()}`);
-    scrollToContact();
-  };
-
-  const handleSelectSectorForEnquiry = (sectorName: string) => {
-    const lower = sectorName.toLowerCase();
-    const mapped = lower.includes('villa')
-      ? 'villas'
-      : lower.includes('hotel')
-        ? 'hotels'
-        : lower.includes('restaurant')
-          ? 'restaurants'
-          : lower.includes('school') || lower.includes('college')
-            ? 'schools-colleges'
-            : lower.includes('hospital')
-              ? 'hospitals'
-              : lower.includes('commercial')
-                ? 'commercial'
-                : 'temple-sanctums';
-    setEnquiryCategory(mapped);
-    setEnquiryNote(`Project Typology: ${sectorName} (500+ Landmark Portfolio)`);
-    scrollToContact();
-  };
-
-  const handleInquireGalleryItem = (item: GalleryItem) => {
-    setEnquiryCategory(item.category);
-    setEnquiryNote(`Artwork Accession: ${item.title} (${item.material})`);
-    scrollToContact();
-  };
-
-  const handleInquireProject = (projectTitle?: string) => {
-    if (projectTitle) {
-      setEnquiryNote(`Case Study Reference: ${projectTitle}`);
-    }
-    scrollToContact();
-  };
-
-  return (
-    <div className="min-h-screen bg-[#F7F4EE] text-[#24231F] font-sans flex flex-col selection:bg-[#96764B]/20 selection:text-[#24231F]">
-      {/* Top Header Bar */}
-      <Header onOpenEnquiry={scrollToContact} />
-
-      <main className="flex-1">
-        {/* Cinematic Hero */}
-        <Hero
-          onExploreCraft={handleExploreCraft}
-          onOpenEnquiry={scrollToContact}
-        />
-
-        {/* Section A: Craftsmanship Introduction */}
-        <SectionIntro onOpenEnquiry={scrollToContact} />
-
-        {/* Section B: Explore Our Craft (4 Categories) */}
-        <CraftCategories
-          onSelectCategoryForEnquiry={handleSelectCategoryForEnquiry}
-        />
-
-        {/* Spaces We Transform: 500+ Projects Across India & Typologies */}
-        <SectorTypologies
-          onSelectSectorForEnquiry={handleSelectSectorForEnquiry}
-        />
-
-        {/* Section C: Featured Craftsmanship (Editorial Gallery & Lightbox) */}
-        <FeaturedGallery onInquireItem={handleInquireGalleryItem} />
-
-        {/* Section D: From Concept to Creation (Process Timeline) */}
-        <ProcessTimeline />
-
-        {/* Section E: Signature Projects */}
-        <SignatureProjects onOpenEnquiry={handleInquireProject} />
-
-        {/* Section F: Craftsmanship Story / Atelier */}
-        <AtelierStory />
-
-        {/* Section G: Bespoke Project Enquiry */}
-        <EnquirySection
-          initialProjectType={enquiryCategory}
-          initialProjectNote={enquiryNote}
-        />
-      </main>
-
-      {/* Section H: Footer */}
-      <Footer />
-
-      {/* Floating WhatsApp and Back-To-Top Actions */}
-      <FloatingActions />
-    </div>
-  );
-}
+import React,{useState} from 'react';
+import {Menu,X,ArrowUpRight,Phone,MessageCircle} from 'lucide-react';
+const phone='+91 63093 79050', wa='https://wa.me/916309379050';
+const works=[
+['Lord Ganesha','God Idols','ganesha-white-marble-gold.jpg'],
+['Lord Venkateswara','God Idols','venkateswara-green-stone.jpg'],
+['Ganesha & Lotus','God Idols','ganesha-green-jade-stone.jpg'],
+['Shri Hanuman','God Idols','hanuman-mandir-sculpture.jpg'],
+['Meditative Buddha','3D CNC','buddha-sandstone-relief.jpg'],
+['Hanuman in Flight','Divine Murals','hanuman-sunset-relief.jpg'],
+['Buddha in Meditation','Architectural Sculptures','buddha-green-stone-sanctum.jpg'],
+['Ram & Hanuman','Divine Murals','ram-hanuman-divine-embrace.jpg'],
+['Kamadhenu & Kalpavriksha','3D CNC','hero-relief.jpg']];
+const services=[['3D CNC Wall Murals','Dimensional artistry for distinctive interiors.',8],['Divine Murals','Devotional stories brought to life.',7],['God Idols','Expressions of faith and devotion.',0],['Architectural Sculptures','Art that gives spaces their own identity.',6]];
+const links=[['Home','home'],['Our Craft','craft'],['Gallery','gallery'],['About','about'],['Contact','contact']];
+export default function App(){const [menu,setMenu]=useState(false),[filter,setFilter]=useState('All'),[selected,setSelected]=useState<number|null>(null);return <><header className="nav"><a className="brand" href="#home">UDAY <i>ARTS</i><small>ARTISANAL ARCHITECTURE & SCULPTURE</small></a><button className="menu" aria-label="Toggle menu" aria-expanded={menu} onClick={()=>setMenu(!menu)}>{menu?<X/>:<Menu/>}</button><nav className={menu?'open':''}>{links.map(([name,id])=><a key={id} href={'#'+id} onClick={()=>setMenu(false)}>{name}</a>)}<a className="gold-btn" href={wa}>Enquire <ArrowUpRight size={16}/></a></nav></header><main>
+<section id="home" className="hero"><div className="hero-copy"><span className="eyebrow">HYDERABAD · ART & DEVOTION</span><h1>Art that speaks<br/><em>to the soul.</em></h1><p>3D CNC wall murals, divine murals and god idols. Crafted for homes, interiors and temples.</p><a className="gold-btn" href="#gallery">Discover our work <ArrowUpRight size={18}/></a></div><div className="hero-art"><img src="/images/hero-relief.jpg" alt="Intricate devotional relief artwork"/></div></section>
+<div className="credentials"><span>National Award-winning Master Atelier</span><span>500+ Projects Across India</span></div>
+<section id="craft" className="section"><div className="heading"><span className="eyebrow">OUR SPECIALITIES</span><h2>Artistry in every detail.</h2><p>Artisanal 3D crafting · Intricate engraving · Architectural sculptures</p></div><div className="services">{services.map(([title,desc,i])=><article key={title}><button className="photo" onClick={()=>setSelected(Number(i))} aria-label={'View '+title}><img src={'/images/'+works[Number(i)][2]} alt={String(title)}/></button><h3>{title}</h3><p>{desc}</p></article>)}</div></section>
+<section id="gallery" className="section gallery-section"><div className="heading"><span className="eyebrow">THE COLLECTION</span><h2>Expressions of devotion.</h2><p>Explore our world of murals, idols and sculptural art.</p></div><div className="filters">{['All','3D CNC','Divine Murals','God Idols','Architectural Sculptures'].map(f=><button key={f} className={filter===f?'active':''} onClick={()=>setFilter(f)}>{f}</button>)}</div><div className="gallery">{works.map(([title,cat,img],i)=>(filter==='All'||filter===cat)&&<article key={img}><button className="photo" onClick={()=>setSelected(i)} aria-label={'View '+title}><img src={'/images/'+img} alt={title}/></button><div className="caption"><div><small>{cat}</small><h3>{title}</h3></div><button aria-label={'Enquire about '+title} onClick={()=>window.open(wa+'?text='+encodeURIComponent('Hello Uday Arts, I am interested in '+title),'_blank','noopener,noreferrer')}><ArrowUpRight/></button></div></article>)}</div></section>
+<section className="section spaces"><div className="heading"><span className="eyebrow">SPACES WE CREATE FOR</span><h2>Art belongs everywhere.</h2></div><div className="space-grid">{['Luxury Villas','Hotels','Colleges','Schools','Hospitals','Commercial Towers','Temples'].map((s,i)=><a href={wa+'?text='+encodeURIComponent('Hello, I would like to discuss artwork for '+s)} key={s}><small>0{i+1}</small>{s}<ArrowUpRight size={18}/></a>)}</div></section>
+<section id="about" className="section story"><img src="/images/ram-hanuman-divine-embrace.jpg" alt="Devotional artwork of Ram and Hanuman"/><div><span className="eyebrow">THE UDAY ARTS PHILOSOPHY</span><h2>Made with purpose.<br/>Inspired by emotion.</h2><p>Every commission begins with listening. We understand the feelings, faith and vision behind your idea, bringing them together through dedicated craftsmanship and thoughtful design.</p><p>From intricate CNC details to expressive divine murals and sculptures, our focus is on creating art that feels personal.</p><a href="#contact" className="gold-btn">Discuss your vision <ArrowUpRight size={18}/></a></div></section>
+<section className="section process"><div className="heading"><span className="eyebrow">YOUR VISION, OUR CRAFT</span><h2>From idea to artwork.</h2></div><div className="steps">{[['01','Share your vision'],['02','Explore the design'],['03','Craft with care'],['04','Bring art to your space']].map(([n,s])=><div key={n}><small>{n}</small><h3>{s}</h3></div>)}</div></section>
+<section id="contact" className="contact"><span className="eyebrow">LET’S CREATE TOGETHER</span><h2>Something meaningful.<br/>Something yours.</h2><p>Hyderabad, India · {phone}</p><div className="contact-buttons"><a className="gold-btn" href={wa}><MessageCircle size={19}/> WhatsApp us</a><a className="outline" href="tel:+916309379050"><Phone size={18}/> Call us</a></div></section></main><footer><a className="brand" href="#home">UDAY ARTS</a><span>Artisanal Architecture & Sculpture · Hyderabad</span><a href="tel:+916309379050">{phone}</a></footer><div className="floating"><a href="tel:+916309379050" aria-label="Call Uday Arts"><Phone/></a><a href={wa} aria-label="WhatsApp Uday Arts"><MessageCircle/></a></div>{selected!==null&&<div className="lightbox" role="dialog" aria-modal="true" aria-label={works[selected][0]} onClick={()=>setSelected(null)}><button aria-label="Close artwork"><X/></button><img onClick={e=>e.stopPropagation()} src={'/images/'+works[selected][2]} alt={works[selected][0]}/><span>{works[selected][0]}</span></div>}</>}
